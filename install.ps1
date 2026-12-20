@@ -184,7 +184,7 @@ if (Test-Path $presKey) {
         }
         Set-ItemProperty -Path $presKey -Name 'status' -Value $bytes -Type Binary
     }
-    Set-ItemProperty -Path $presKey -Name 'Powerpoint' -Value 0 -Type DWord
+    Set-ItemProperty -Path $presKey -Name 'Powerpoint' -Value 2 -Type DWord
     Set-ItemProperty -Path $presKey -Name 'Impress' -Value 0 -Type DWord
 }
 Write-Host "[4/5] Updated OpenLP Registry settings." -ForegroundColor Green

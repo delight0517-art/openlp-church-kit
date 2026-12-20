@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Stop'
+﻿$ErrorActionPreference = 'Stop'
 
 $root = $PSScriptRoot
 $distDir = Join-Path $root 'dist'
@@ -9,6 +9,9 @@ New-Item -ItemType Directory -Path $stageDir -Force | Out-Null
 
 Copy-Item -LiteralPath (Join-Path $root 'install.ps1') -Destination (Join-Path $stageDir 'install.ps1') -Force
 Copy-Item -LiteralPath (Join-Path $root 'uninstall.ps1') -Destination (Join-Path $stageDir 'uninstall.ps1') -Force
+Copy-Item -LiteralPath (Join-Path $root 'update.ps1') -Destination (Join-Path $stageDir 'update.ps1') -Force
+Copy-Item -LiteralPath (Join-Path $root '업데이트_확인.bat') -Destination (Join-Path $stageDir '업데이트_확인.bat') -Force
+Copy-Item -LiteralPath (Join-Path $root 'VERSION') -Destination (Join-Path $stageDir 'VERSION') -Force
 Copy-Item -LiteralPath (Join-Path $root 'src') -Destination (Join-Path $stageDir 'src') -Recurse -Force
 
 $payloadZip = Join-Path $distDir 'payload.zip'

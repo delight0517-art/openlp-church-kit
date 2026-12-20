@@ -1,11 +1,13 @@
 ﻿$ErrorActionPreference = 'SilentlyContinue'
 
 $env:QT_STYLE_OVERRIDE = 'Fusion'
-$env:QT_FONT_DPI = '88'
-$env:QT_QPA_PLATFORM = 'windows:fontengine=freetype'
+$env:QT_OPENGL = 'software'
+$env:QTWEBENGINE_CHROMIUM_FLAGS = '--disable-gpu --disable-gpu-compositing'
 
 $openLpDir = $PSScriptRoot
 $openLpExe = Join-Path $openLpDir 'OpenLP.exe'
+$qssPath = Join-Path $openLpDir 'modern_ui.qss'
+$baseArgs = if (Test-Path -LiteralPath $qssPath) { "-stylesheet `"$qssPath`" -l debug" } else { '-l debug' }
 $launcherLog = Join-Path $env:APPDATA 'openlp\launcher_debug.log'
 
 function Write-LauncherLog($msg) {
@@ -16,26 +18,59 @@ function Write-LauncherLog($msg) {
 Write-LauncherLog "Launch requested. Args count: $($args.Count)"
 
 $existingOpenLp = Get-Process -Name 'OpenLP' -ErrorAction SilentlyContinue
+$wasStuckOpenLp = $false
 if ($existingOpenLp) {
     $stuck = $existingOpenLp | Where-Object { [string]::IsNullOrEmpty($_.MainWindowTitle) -or $_.MainWindowTitle -eq 'Error' }
     if ($stuck) {
+        $wasStuckOpenLp = $true
         Write-LauncherLog "Cleaning $($stuck.Count) stuck/initializing OpenLP process(es) to prevent collision."
         $stuck | Stop-Process -Force
         Start-Sleep -Milliseconds 500
     }
 }
 
-if (-not (Get-Process -Name 'OpenLP' -ErrorAction SilentlyContinue)) {
-    $orphans = Get-Process -Name 'POWERPNT' -ErrorAction SilentlyContinue | Where-Object { [string]::IsNullOrEmpty($_.MainWindowTitle) }
-    if ($orphans) {
-        Write-LauncherLog "Cleaning $($orphans.Count) orphaned headless POWERPNT process(es)."
-        $orphans | Stop-Process -Force
+# Signal any active OpenLP-PPT fullscreen window to yield before OpenLP launches
+try {
+    $exitEv = [System.Threading.EventWaitHandle]::OpenExisting('Local\OpenLP_PPT_ExitFullscreen')
+    $exitEv.Set() | Out-Null
+    Start-Sleep -Milliseconds 250
+    $exitEv.Reset() | Out-Null
+    $exitEv.Dispose()
+} catch {}
+
+# Always clean orphaned headless POWERPNT processes (leave user-opened PowerPoint windows intact)
+$orphans = Get-Process -Name 'POWERPNT' -ErrorAction SilentlyContinue | Where-Object { [string]::IsNullOrEmpty($_.MainWindowTitle) }
+if ($orphans) {
+    Write-LauncherLog "Cleaning $($orphans.Count) orphaned headless POWERPNT process(es)."
+    $orphans | Stop-Process -Force
+    Start-Sleep -Milliseconds 300
+}
+
+# Ensure OpenLP internal PowerPoint COM controller stays disabled (launcher handles PPT -> JPG safely)
+$presRegPath = 'HKCU:\Software\OpenLP\OpenLP\presentations'
+if (Test-Path $presRegPath) {
+    $pptVal = (Get-ItemProperty -Path $presRegPath -Name 'Powerpoint' -ErrorAction SilentlyContinue).Powerpoint
+    if ($null -ne $pptVal -and $pptVal -ne 0) {
+        Set-ItemProperty -Path $presRegPath -Name 'Powerpoint' -Value 0 -Type DWord -ErrorAction SilentlyContinue
+        Write-LauncherLog "Disabled OpenLP internal Powerpoint controller to prevent COM 0x80010108 collisions."
     }
 }
 
+# Protect UI layout registry: restore clean backup if OpenLP crashed/stuck, or snapshot clean state
+$uiRegKey = 'HKCU\Software\OpenLP\OpenLP\user interface'
+$uiPsPath = 'HKCU:\Software\OpenLP\OpenLP\user interface'
+$uiGoodBackup = Join-Path $env:APPDATA 'openlp\ui_good_backup.reg'
+if ($wasStuckOpenLp -and (Test-Path -LiteralPath $uiGoodBackup)) {
+    Write-LauncherLog "Previous OpenLP instance was stuck; restoring clean UI layout backup."
+    reg import "$uiGoodBackup" 2>$null | Out-Null
+} elseif ((Test-Path $uiPsPath) -and -not (Test-Path -LiteralPath $uiGoodBackup)) {
+    reg export "$uiRegKey" "$uiGoodBackup" /y 2>$null | Out-Null
+    Write-LauncherLog "Saved initial clean UI layout backup to ui_good_backup.reg."
+}
+
 if (-not $args -or $args.Count -eq 0) {
-    Write-LauncherLog "Starting OpenLP with -l debug (no file args)."
-    Start-Process -FilePath $openLpExe -ArgumentList '-l debug' -WorkingDirectory $openLpDir
+    Write-LauncherLog "Starting OpenLP with $baseArgs (no file args)."
+    Start-Process -FilePath $openLpExe -ArgumentList $baseArgs -WorkingDirectory $openLpDir
     exit 0
 }
 
@@ -43,8 +78,8 @@ if (-not $args -or $args.Count -eq 0) {
 if ($args.Count -eq 1 -and (Test-Path -LiteralPath $args[0] -PathType Leaf)) {
     $ext = [System.IO.Path]::GetExtension($args[0]).ToLowerInvariant()
     if ($ext -eq '.osz' -or $ext -eq '.oszl') {
-        Write-LauncherLog "Starting OpenLP with -l debug and service file: $($args[0])"
-        Start-Process -FilePath $openLpExe -ArgumentList "-l debug `"$($args[0])`"" -WorkingDirectory $openLpDir
+        Write-LauncherLog "Starting OpenLP with $baseArgs and service file: $($args[0])"
+        Start-Process -FilePath $openLpExe -ArgumentList "$baseArgs `"$($args[0])`"" -WorkingDirectory $openLpDir
         exit 0
     }
 }
@@ -73,8 +108,8 @@ foreach ($arg in $args) {
 }
 
 if ($files.Count -eq 0) {
-    Write-LauncherLog "No supported files found in args; starting OpenLP with -l debug."
-    Start-Process -FilePath $openLpExe -ArgumentList '-l debug' -WorkingDirectory $openLpDir
+    Write-LauncherLog "No supported files found in args; starting OpenLP with $baseArgs."
+    Start-Process -FilePath $openLpExe -ArgumentList $baseArgs -WorkingDirectory $openLpDir
     exit 0
 }
 
@@ -115,18 +150,32 @@ try {
 
             if ($existingImgs.Count -eq 0) {
                 New-Item -ItemType Directory -Path $slideDir -Force | Out-Null
-                if ($null -eq $pptApp) {
-                    $beforeIds = @(Get-Process -Name 'POWERPNT' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Id)
-                    $pptApp = New-Object -ComObject PowerPoint.Application
-                    $afterIds = @(Get-Process -Name 'POWERPNT' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Id)
-                    $spawnedPptIds = @($afterIds | Where-Object { $beforeIds -notcontains $_ })
+                for ($attempt = 1; $attempt -le 2; $attempt++) {
+                    try {
+                        if ($null -eq $pptApp) {
+                            $beforeIds = @(Get-Process -Name 'POWERPNT' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Id)
+                            $pptApp = New-Object -ComObject PowerPoint.Application
+                            $afterIds = @(Get-Process -Name 'POWERPNT' -ErrorAction SilentlyContinue | Select-Object -ExpandProperty Id)
+                            $spawnedPptIds = @($afterIds | Where-Object { $beforeIds -notcontains $_ })
+                        }
+                        Write-LauncherLog "Rendering PPT slides with exact original font fidelity (1280x720 JPG, attempt $attempt): $fileName"
+                        $pres = $pptApp.Presentations.Open($filePath, -1, 0, 0)
+                        $pres.Export($slideDir, 'JPG', 1280, 720)
+                        $pres.Close()
+                        [System.Runtime.Interopservices.Marshal]::ReleaseComObject($pres) | Out-Null
+                        $existingImgs = Get-ChildItem -LiteralPath $slideDir -Filter '*.jpg' | Sort-Object { [int]($_.BaseName -replace '\D+', '0') }
+                        break
+                    } catch {
+                        Write-LauncherLog "PowerPoint COM error on attempt $attempt for $fileName : $($_.Exception.Message)"
+                        try { if ($null -ne $pptApp) { $pptApp.Quit() } } catch {}
+                        try { if ($null -ne $pptApp) { [System.Runtime.Interopservices.Marshal]::ReleaseComObject($pptApp) | Out-Null } } catch {}
+                        $pptApp = $null
+                        Get-Process -Name 'POWERPNT' -ErrorAction SilentlyContinue | Where-Object { [string]::IsNullOrEmpty($_.MainWindowTitle) } | Stop-Process -Force -ErrorAction SilentlyContinue
+                        Remove-Item 'HKCU:\Software\Microsoft\Office\16.0\PowerPoint\Resiliency\StartupItems' -Recurse -Force -ErrorAction SilentlyContinue
+                        Remove-Item 'HKCU:\Software\Microsoft\Office\16.0\PowerPoint\Resiliency\DisabledItems' -Recurse -Force -ErrorAction SilentlyContinue
+                        Start-Sleep -Milliseconds 500
+                    }
                 }
-                Write-LauncherLog "Rendering PPT slides with exact original font fidelity (1280x720 JPG): $fileName"
-                $pres = $pptApp.Presentations.Open($filePath, -1, 0, 0)
-                $pres.Export($slideDir, 'JPG', 1280, 720)
-                $pres.Close()
-                [System.Runtime.Interopservices.Marshal]::ReleaseComObject($pres) | Out-Null
-                $existingImgs = Get-ChildItem -LiteralPath $slideDir -Filter '*.jpg' | Sort-Object { [int]($_.BaseName -replace '\D+', '0') }
             } else {
                 Write-LauncherLog "Using cached slides ($($existingImgs.Count)) for: $fileName"
             }
@@ -320,5 +369,5 @@ if (Test-Path -LiteralPath $oszlPath) { Remove-Item -LiteralPath $oszlPath -Forc
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 [System.IO.Compression.ZipFile]::CreateFromDirectory($workDir, $oszlPath)
 
-Write-LauncherLog "Starting OpenLP with -l debug and generated service ($($files.Count) item(s)): $oszlPath"
-Start-Process -FilePath $openLpExe -ArgumentList "-l debug `"$oszlPath`"" -WorkingDirectory $openLpDir
+Write-LauncherLog "Starting OpenLP with $baseArgs and generated service ($($files.Count) item(s)): $oszlPath"
+Start-Process -FilePath $openLpExe -ArgumentList "$baseArgs `"$oszlPath`"" -WorkingDirectory $openLpDir

@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenLP Church Kit — 예배 방송을 위한 PPT 완벽 호환 키트</title>
+  <style>
+    :root {
+      --bg: #0f1116;
+      --surface: #171a22;
+      --surface-2: #1f2430;
+      --border: #2c3342;
+      --text: #eef1f7;
+      --muted: #9aa4b8;
+      --accent: #ef4444;
+      --accent-dark: #dc2626;
+      --accent-soft: rgba(239, 68, 68, 0.14);
+      --blue: #3b82f6;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(220, 38, 38, 0.12), transparent 40%), var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 17, 22, 0.85);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .on-air-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      display: inline-block;
+    }
+    .nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 20px;
+      font-size: 0.92rem;
+    }
+    .nav a:hover { color: var(--text); }
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--accent-dark);
+      color: #fff;
+      border: 1px solid var(--accent);
+      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.3);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    section { padding: 48px 0; }
+    h2 {
+      font-size: 1.6rem;
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .card.highlight {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: linear-gradient(180deg, rgba(239, 68, 68, 0.08), var(--surface));
+    }
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .step-num {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fca5a5;
+      background: var(--accent-soft);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    code {
+      background: #0b0d11;
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.88em;
+      color: #e2e8f0;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="on-air-dot"></span>
+        OpenLP Church Kit
+      </div>
+      <nav>
+        <a href="#features">주요 기능</a>
+        <a href="#ppt">PPT 호환</a>
+        <a href="#guide">설치 · 업데이트 · 제거</a>
+        <a href="https://github.com/delight0517-art/openlp-church-kit">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge"><span class="on-air-dot"></span> v1.2.0 · ON AIR 방송실 테마 &amp; PPT 완벽 호환</div>
+      <h1>예배 송출을 더 빠르고 안전하게,<br />OpenLP Church Kit</h1>
+      <p>
+        원본 PPT 폰트와 레이아웃을 그대로 유지하는 <strong>OpenLP-PPT 전용 뷰어</strong>,
+        방송 녹음실 스타일의 <strong>ON AIR 붉은색 송출 표시</strong>,
+        부드러운 페이드 전환, 그리고 <strong>설치 · 자동 업데이트 · 제거</strong>까지 한 번에 제공합니다.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://raw.githubusercontent.com/delight0517-art/openlp-church-kit/main/dist/OpenLP-Church-Kit-Setup.exe">
+          설치 파일 다운로드 (.exe)
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/delight0517-art/openlp-church-kit">
+          소스 코드 및 릴리즈 보기
+        </a>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>핵심 기능</h2>
+      <div class="grid">
+        <div class="card highlight">
+          <h3><span class="on-air-dot"></span> ON AIR 송출 UI</h3>
+          <p>현재 송출 중인 슬라이드와 Live 패널을 선명한 붉은색(<code>#EF4444</code> / <code>#DC2626</code>) 배지 및 테두리로 강조해 예배 중 실수를 줄입니다.</p>
+        </div>
+        <div class="card">
+          <h3>PPT 완벽 호환 (OpenLP-PPT)</h3>
+          <p><code>.ppt</code>, <code>.pptx</code>, <code>.pptm</code>, <code>.pps</code>, <code>.ppsx</code> 파일을 원본 폰트 그대로 1280×720 이미지로 캐시하여 깨짐 없이 송출합니다.</p>
+        </div>
+        <div class="card">
+          <h3>부드러운 페이드 전환</h3>
+          <p><code>페이드_시간_설정.bat</code>로 슬라이드 전환 페이드 시간을 손쉽게 조정할 수 있어 예배 분위기에 맞는 자연스러운 화면 전환을 지원합니다.</p>
+        </div>
+        <div class="card">
+          <h3>자동 업데이트 (Auto Update)</h3>
+          <p><code>업데이트_확인.bat</code> 또는 <code>update.ps1</code> 실행 시 GitHub에서 최신 버전을 확인하고 자동으로 설치 마법사를 받아 업데이트합니다.</p>
+        </div>
+        <div class="card">
+          <h3>원클릭 설치 / 제거</h3>
+          <p><code>OpenLP-Church-Kit-Setup.exe</code>, <code>설치하기.bat</code>, <code>제거하기.bat</code>를 제공하여 누구나 쉽게 설치하고 깔끔하게 제거할 수 있습니다.</p>
+        </div>
+        <div class="card">
+          <h3>모던 다크 테마 (Qt QSS)</h3>
+          <p>OpenLP 기본 Qt 앱용 <code>modern_ui.qss</code>와 런처(<code>openlp_launcher.ps1</code>)가 포함되어 어두운 방송실 환경에서도 눈이 편안합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="ppt">
+      <h2>PPT 호환 지원 안내</h2>
+      <div class="card">
+        <p style="margin-bottom: 12px;">
+          OpenLP Church Kit은 PowerPoint COM 충돌(<code>0x80010108</code>)을 방지하면서도 원본 폰트와 디자인을 100% 유지하도록 설계되었습니다.
+        </p>
+        <p>
+          지원 확장자: <code>.ppt</code> <code>.pptx</code> <code>.pptm</code> <code>.pps</code> <code>.ppsx</code> <code>.pdf</code> <code>.odp</code> <code>.mp4</code> <code>.mov</code> <code>.png</code> <code>.jpg</code>
+        </p>
+      </div>
+    </section>
+
+    <section id="guide">
+      <h2>설치 · 자동 업데이트 · 제거 방법</h2>
+      <div class="steps">
+        <div class="card">
+          <span class="step-num">STEP 1 · 설치</span>
+          <h3>설치 마법사 실행</h3>
+          <p><code>OpenLP-Church-Kit-Setup.exe</code> 또는 <code>설치하기.bat</code>를 실행하면 필요한 파일과 바로가기가 자동 구성됩니다.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">STEP 2 · 업데이트</span>
+          <h3>Auto Update</h3>
+          <p><code>업데이트_확인.bat</code>를 실행하면 최신 <code>VERSION</code>을 비교해 새 설치 파일을 자동으로 다운로드합니다.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">STEP 3 · 제거</span>
+          <h3>깔끔한 제거</h3>
+          <p><code>제거하기.bat</code>(<code>uninstall.ps1</code>)를 실행하면 설치된 런처와 부가 구성을 안전하게 제거합니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      OpenLP Church Kit v1.2.0 · MIT License · GitHub: delight0517-art/openlp-church-kit
+    </div>
+  </footer>
+</body>
+</html>
