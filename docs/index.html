@@ -258,6 +258,48 @@
       color: var(--muted);
       font-size: 0.94rem;
     }
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .problem-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #6b7280;
+      background: var(--surface-ivory);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .problem-card h3 {
+      font-size: 1.08rem;
+      color: var(--text-strong);
+      margin-bottom: 10px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .solution-box {
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.93rem;
+      color: var(--text-strong);
+      line-height: 1.55;
+    }
+    .solution-box strong {
+      color: var(--blue-hover);
+    }
     .steps {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -339,11 +381,11 @@
       <div class="container">
         <img class="hero-icon" src="icon.svg" alt="OnAir Worship 로고" />
         <div class="badge"><span class="status-dot"></span> v1.2.0 정식 배포 · Windows 전용</div>
-        <h1>예배 송출을 더 편안하고 안전하게,<br />OnAir Worship</h1>
+        <h1>예배 중 PPT 깨짐과 방송 실수,<br />이제 걱정하지 마세요</h1>
         <p>
-          원본 PPT 폰트와 레이아웃을 그대로 유지하는 <strong>OpenLP-PPT 전용 뷰어</strong>,
-          직관적인 <strong>ON AIR 송출 상태 표시</strong>, 부드러운 페이드 전환,
-          그리고 <strong>설치 · 자동 업데이트 · 제거</strong>까지 한 번에 제공합니다.
+          <strong>OnAir Worship</strong>은 교회 방송실에서 가장 자주 겪는
+          폰트 깨짐, 딱딱한 화면 전환, 송출 실수, 번거로운 설치·업데이트를 한 번에 해결하는
+          예배 전용 송출 프로그램입니다.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://raw.githubusercontent.com/delight0517-art/openlp-church-kit/main/dist/OpenLP-Church-Kit-Setup.exe">
@@ -355,7 +397,7 @@
           </a>
         </div>
         <div class="meta-line">
-          무료 배포 (MIT License) · 설치 파일: <code>OpenLP-Church-Kit-Setup.exe</code>
+          무료 배포 (MIT License) · Windows 설치 파일: <code>OpenLP-Church-Kit-Setup.exe</code>
         </div>
       </div>
     </section>
@@ -363,33 +405,37 @@
     <section id="features">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Features</span>
-          <h2>핵심 기능</h2>
+          <span class="section-eyebrow">Problems &amp; Solutions</span>
+          <h2>예배 방송실의 불편한 점, 이렇게 해결했습니다</h2>
         </div>
-        <div class="grid">
-          <div class="card highlight">
-            <h3><span class="status-dot"></span> 직관적인 ON AIR 송출 UI</h3>
-            <p>현재 송출 중인 슬라이드와 Live 패널을 선명한 배지 및 테두리로 강조해 예배 중 화면 전환 실수를 줄입니다.</p>
+        <div class="problem-grid">
+          <div class="problem-card">
+            <span class="problem-label">불편 1 · 폰트 · 레이아웃 깨짐</span>
+            <h3>"집에서 예쁘게 만든 PPT가 교회 PC에만 가면 다 깨져요"</h3>
+            <div class="solution-box">
+              <strong>해결:</strong> 원본 PPT의 폰트와 배치를 그대로 이미지로 변환해 송출합니다. 다른 PC에서도 만든 모습 그대로 나옵니다.
+            </div>
           </div>
-          <div class="card">
-            <h3>PPT 완벽 호환 (OpenLP-PPT)</h3>
-            <p><code>.ppt</code>, <code>.pptx</code>, <code>.pptm</code>, <code>.pps</code>, <code>.ppsx</code> 파일을 원본 폰트 그대로 1280×720 이미지로 캐시하여 깨짐 없이 송출합니다.</p>
+          <div class="problem-card">
+            <span class="problem-label">불편 2 · 헷갈리는 송출 화면</span>
+            <h3>"지금 성도님들 화면에 뭐가 나가고 있는지 헷갈려요"</h3>
+            <div class="solution-box">
+              <strong>해결:</strong> 현재 송출 중인 슬라이드와 Live 영역을 한눈에 구분되게 표시해 예배 중 엉뚱한 화면이 나가는 실수를 줄입니다.
+            </div>
           </div>
-          <div class="card">
-            <h3>부드러운 페이드 전환</h3>
-            <p><code>페이드_시간_설정.bat</code>로 슬라이드 전환 페이드 시간을 손쉽게 조정할 수 있어 예배 분위기에 맞는 자연스러운 화면 전환을 지원합니다.</p>
+          <div class="problem-card">
+            <span class="problem-label">불편 3 · 뚝뚝 끊기는 화면 전환</span>
+            <h3>"가사가 바뀔 때 화면이 팍 바뀌어 예배 흐름이 깨져요"</h3>
+            <div class="solution-box">
+              <strong>해결:</strong> 부드러운 페이드 전환을 지원하고, 원하는 전환 속도도 간편하게 조절할 수 있습니다.
+            </div>
           </div>
-          <div class="card">
-            <h3>자동 업데이트 (Auto Update)</h3>
-            <p><code>업데이트_확인.bat</code> 또는 <code>update.ps1</code> 실행 시 최신 버전을 확인하고 자동으로 설치 마법사를 받아 업데이트합니다.</p>
-          </div>
-          <div class="card">
-            <h3>원클릭 설치 / 제거</h3>
-            <p><code>OpenLP-Church-Kit-Setup.exe</code>, <code>설치하기.bat</code>, <code>제거하기.bat</code>를 제공하여 누구나 쉽게 설치하고 깔끔하게 제거할 수 있습니다.</p>
-          </div>
-          <div class="card">
-            <h3>안정적인 Qt QSS 테마</h3>
-            <p>OpenLP 기본 Qt 앱용 <code>modern_ui.qss</code>와 런처(<code>openlp_launcher.ps1</code>)가 포함되어 방송실 환경에서 눈이 편안합니다.</p>
+          <div class="problem-card">
+            <span class="problem-label">불편 4 · 복잡한 설치와 관리</span>
+            <h3>"봉사자가 바뀔 때마다 설치·업데이트하기 너무 어려워요"</h3>
+            <div class="solution-box">
+              <strong>해결:</strong> 설치 파일 하나로 바로 시작하고, 최신 버전 자동 업데이트와 깔끔한 제거까지 클릭 한 번으로 끝납니다.
+            </div>
           </div>
         </div>
       </div>
@@ -398,12 +444,12 @@
     <section id="ppt" class="section-alt">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Compatibility</span>
-          <h2>PPT 호환 지원 안내</h2>
+          <span class="section-eyebrow">Supported Files</span>
+          <h2>자주 쓰는 예배 파일 그대로 지원</h2>
         </div>
         <div class="card">
           <p>
-            OnAir Worship(OpenLP Church Kit)은 PowerPoint COM 충돌(<code>0x80010108</code>)을 방지하면서도 원본 폰트와 디자인을 100% 유지하도록 설계되었습니다.
+            찬양 가사 PPT, 설교 자료, 안내 이미지, 예배 영상까지 평소 쓰던 파일 형식 그대로 불러와 송출할 수 있습니다.
           </p>
           <div class="ext-list">
             <code>.ppt</code>
@@ -425,24 +471,24 @@
     <section id="guide">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Getting Started</span>
-          <h2>설치 · 자동 업데이트 · 제거 방법</h2>
+          <span class="section-eyebrow">Easy Setup</span>
+          <h2>3단계로 끝나는 간편한 사용</h2>
         </div>
         <div class="steps">
           <div class="card">
             <span class="step-num">STEP 1 · 설치</span>
-            <h3>설치 마법사 실행</h3>
-            <p><code>OpenLP-Church-Kit-Setup.exe</code> 또는 <code>설치하기.bat</code>를 실행하면 필요한 파일과 바로가기가 자동 구성됩니다.</p>
+            <h3>파일 받아서 실행</h3>
+            <p>위 <strong>Windows 버전 다운로드</strong> 버튼으로 받은 <code>OpenLP-Church-Kit-Setup.exe</code>를 실행하면 바로 준비됩니다.</p>
           </div>
           <div class="card">
             <span class="step-num">STEP 2 · 업데이트</span>
-            <h3>Auto Update</h3>
-            <p><code>업데이트_확인.bat</code>를 실행하면 최신 <code>VERSION</code>을 비교해 새 설치 파일을 자동으로 다운로드합니다.</p>
+            <h3>클릭 한 번으로 최신 유지</h3>
+            <p>새 버전이 나오면 <code>업데이트_확인.bat</code> 실행만으로 자동으로 최신 설치 파일을 받아 적용합니다.</p>
           </div>
           <div class="card">
             <span class="step-num">STEP 3 · 제거</span>
-            <h3>깔끔한 제거</h3>
-            <p><code>제거하기.bat</code>(<code>uninstall.ps1</code>)를 실행하면 설치된 런처와 부가 구성을 안전하게 제거합니다.</p>
+            <h3>흔적 없이 깔끔하게 정리</h3>
+            <p>더 이상 쓰지 않을 때는 <code>제거하기.bat</code>로 설치된 구성을 안전하고 깔끔하게 삭제할 수 있습니다.</p>
           </div>
         </div>
       </div>
