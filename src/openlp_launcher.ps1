@@ -9,10 +9,26 @@ $openLpExe = Join-Path $openLpDir 'OpenLP.exe'
 $qssPath = Join-Path $openLpDir 'modern_ui.qss'
 $baseArgs = if (Test-Path -LiteralPath $qssPath) { "-stylesheet `"$qssPath`" -l debug" } else { '-l debug' }
 $launcherLog = Join-Path $env:APPDATA 'openlp\launcher_debug.log'
+$reporterScript = Join-Path $openLpDir 'error_reporter.ps1'
+$onboardingScript = Join-Path $openLpDir 'onboarding.ps1'
 
 function Write-LauncherLog($msg) {
     $ts = Get-Date -Format 'yyyy-MM-dd HH:mm:ss'
     Add-Content -LiteralPath $launcherLog -Value "[$ts] $msg" -Encoding UTF8
+}
+
+function Invoke-SafeErrorReport($errMsg, $context = 'openlp_launcher.ps1') {
+    Write-LauncherLog "ERROR [$context]: $errMsg"
+    try {
+        if (Test-Path -LiteralPath $reporterScript) {
+            & $reporterScript -ErrorMessage ([string]$errMsg) -ErrorContext ([string]$context) | Out-Null
+        }
+    } catch {}
+}
+
+trap {
+    Invoke-SafeErrorReport $_.Exception.Message 'launcher_trap'
+    continue
 }
 
 Write-LauncherLog "Launch requested. Args count: $($args.Count)"
@@ -69,6 +85,35 @@ if ($wasStuckOpenLp -and (Test-Path -LiteralPath $uiGoodBackup)) {
 }
 
 if (-not $args -or $args.Count -eq 0) {
+    # First-run onboarding wizard (only when no files are dropped and not completed/dismissed)
+    $statePath = Join-Path $env:APPDATA 'openlp\onboarding_state.json'
+    $shouldShowOnboarding = $false
+    if (Test-Path -LiteralPath $onboardingScript) {
+        if (-not (Test-Path -LiteralPath $statePath)) {
+            $shouldShowOnboarding = $true
+        } else {
+            try {
+                $st = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json
+                if (-not $st.completed -and -not $st.dontShowAgain) {
+                    $shouldShowOnboarding = $true
+                }
+            } catch {}
+        }
+    }
+    if ($shouldShowOnboarding) {
+        Write-LauncherLog "First run detected; showing onboarding wizard."
+        $droppedFromOnboarding = ''
+        try {
+            $droppedFromOnboarding = & $onboardingScript -LauncherPath $PSCommandPath
+        } catch {
+            Invoke-SafeErrorReport $_.Exception.Message 'onboarding_wizard'
+        }
+        if (-not [string]::IsNullOrWhiteSpace($droppedFromOnboarding) -and (Test-Path -LiteralPath $droppedFromOnboarding)) {
+            Write-LauncherLog "Onboarding returned dropped file: $droppedFromOnboarding"
+            Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$PSCommandPath`" `"$droppedFromOnboarding`""
+            exit 0
+        }
+    }
     Write-LauncherLog "Starting OpenLP with $baseArgs (no file args)."
     Start-Process -FilePath $openLpExe -ArgumentList $baseArgs -WorkingDirectory $openLpDir
     exit 0

@@ -44,7 +44,7 @@ if (-not (Test-Path -LiteralPath $regBackup)) {
 
 # 3. Copy launcher and UI tools
 $srcDir = Join-Path $PSScriptRoot 'src'
-$filesToCopy = @('openlp_launcher.ps1', 'openlp_launcher.vbs', 'fade_settings.ps1', '페이드_시간_설정.bat', 'modern_ui.qss')
+$filesToCopy = @('openlp_launcher.ps1', 'openlp_launcher.vbs', 'fade_settings.ps1', '페이드_시간_설정.bat', 'modern_ui.qss', 'onboarding.ps1', 'error_reporter.ps1', '튜토리얼_다시보기.bat', '피드백_보내기.bat')
 foreach ($f in $filesToCopy) {
     Copy-Item -LiteralPath (Join-Path $srcDir $f) -Destination (Join-Path $targetDir $f) -Force
 }
