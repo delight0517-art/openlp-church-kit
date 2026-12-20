@@ -212,8 +212,12 @@
         <a class="btn btn-primary" href="https://raw.githubusercontent.com/delight0517-art/openlp-church-kit/main/dist/OpenLP-Church-Kit-Setup.exe">
           설치 파일 다운로드 (.exe)
         </a>
+        <a id="downloadCountBtn" class="btn btn-secondary" href="https://github.com/delight0517-art/openlp-church-kit/releases" target="_blank" rel="noopener">
+          <span class="on-air-dot"></span>
+          <span id="downloadCountText">누적 다운로드 확인 중...</span>
+        </a>
         <a class="btn btn-secondary" href="https://github.com/delight0517-art/openlp-church-kit">
-          소스 코드 및 릴리즈 보기
+          소스 코드 보기
         </a>
       </div>
     </section>
@@ -287,5 +291,23 @@
       OpenLP Church Kit v1.2.0 · MIT License · GitHub: delight0517-art/openlp-church-kit
     </div>
   </footer>
+  <script>
+    (async function () {
+      const el = document.getElementById('downloadCountText');
+      if (!el) return;
+      try {
+        const res = await fetch('https://api.github.com/repos/delight0517-art/openlp-church-kit/releases');
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const releases = await res.json();
+        const total = releases.reduce(
+          (sum, r) => sum + (r.assets || []).reduce((aSum, a) => aSum + (a.download_count || 0), 0),
+          0
+        );
+        el.textContent = '누적 다운로드 ' + total.toLocaleString('ko-KR') + '회';
+      } catch (e) {
+        el.textContent = 'GitHub Releases 다운로드 보기';
+      }
+    })();
+  </script>
 </body>
 </html>
