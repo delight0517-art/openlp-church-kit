@@ -542,6 +542,92 @@
       padding: 2px 7px;
       border-radius: 5px;
     }
+
+    /* Drag & Drop Demo */
+    .dnd-stage {
+      position: relative;
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 14px;
+      min-height: 196px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 10px;
+    }
+    .drop-zone {
+      border: 2px dashed #475569;
+      border-radius: 10px;
+      padding: 18px 12px;
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      font-weight: 600;
+      background: rgba(30, 41, 59, 0.45);
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+    .drop-zone.active {
+      border-color: #3b82f6;
+      background: rgba(37, 99, 235, 0.22);
+      color: #ffffff;
+    }
+    .dnd-file {
+      position: absolute;
+      left: 16px;
+      top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .dnd-file .ppt-tag {
+      background: #ea580c;
+      color: #fff;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+    .dnd-file.dragging {
+      transform: translate(115px, 62px) scale(0.95);
+    }
+    .dnd-file.dropped {
+      transform: translate(115px, 62px) scale(0.6);
+      opacity: 0;
+    }
+    .dnd-loaded {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .dnd-loaded.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .dnd-loaded img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: 5px;
+      border: 1px solid #334155;
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -659,6 +745,21 @@
                 <span class="keycap" id="keyLeft">←</span>
                 <span class="keycap" id="keyRight">→</span>
                 <span class="burst-badge" id="burstBadge">연타 대기</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <div class="demo-title">PPT 드래그 앤 드랍만으로 즉시 준비 완료</div>
+            <div class="demo-desc">복잡한 설정 없이 주일예배 PPT 파일을 창에 끌어다 놓으면 모든 슬라이드가 자동으로 불러와집니다.</div>
+            <div class="dnd-stage">
+              <div class="dnd-file" id="dndFile"><span class="ppt-tag">PPT</span> 주일예배_PPT.pptx</div>
+              <div class="drop-zone" id="dropZone">여기에 PPT 파일을 끌어다 놓으세요</div>
+              <div class="dnd-loaded" id="dndLoaded">
+                <img src="assets/s1.png" alt="로드된 슬라이드 1" />
+                <img src="assets/s2.png" alt="로드된 슬라이드 2" />
+                <img src="assets/s3.png" alt="로드된 슬라이드 3" />
+                <img src="assets/s4.png" alt="로드된 슬라이드 4" />
               </div>
             </div>
           </div>
@@ -832,6 +933,32 @@
       }
       runBurst();
       setInterval(runBurst, 2800);
+
+      // Demo 3: PPT drag & drop -> auto-load real slides
+      const dndFile = document.getElementById('dndFile');
+      const dropZone = document.getElementById('dropZone');
+      const dndLoaded = document.getElementById('dndLoaded');
+      if (dndFile && dropZone && dndLoaded) {
+        function runDnd() {
+          dndFile.classList.remove('dragging', 'dropped');
+          dropZone.classList.remove('active');
+          dropZone.textContent = '여기에 PPT 파일을 끌어다 놓으세요';
+          dndLoaded.classList.remove('show');
+
+          setTimeout(() => {
+            dndFile.classList.add('dragging');
+            dropZone.classList.add('active');
+          }, 450);
+
+          setTimeout(() => {
+            dndFile.classList.add('dropped');
+            dropZone.textContent = '불러오기 완료! 바로 송출 가능 (4장 준비됨)';
+            dndLoaded.classList.add('show');
+          }, 1450);
+        }
+        runDnd();
+        setInterval(runDnd, 3800);
+      }
     })();
   </script>
 </body>
