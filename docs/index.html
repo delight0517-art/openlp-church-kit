@@ -730,21 +730,34 @@
           </div>
 
           <div class="demo-card">
-            <div class="demo-title">화살표 키 3~5회 빠른 연타에도 부드러운 TV 전환</div>
-            <div class="demo-desc">급하게 가사를 찾느라 화살표 키를 빠르게 여러 번 연속으로 눌러도 화면이 팍 튀지 않고 부드럽게 넘어갑니다.</div>
+            <div class="demo-title">🛡 연타방지 ON — 연타 끝난 뒤 한 번에 디졸브</div>
+            <div class="demo-desc">화살표 키를 빠르게 1→2→3→4번 눌러도 <strong>TV 화면은 1번에 그대로 대기</strong>하다가, 손을 떼고 220ms 뒤 <strong>1번→4번으로 딱 한 번만 부드럽게 디졸브</strong>됩니다.</div>
             <div class="burst-stage">
-              <span class="screen-label tv">ON AIR · 예배당 TV 화면 (빠른 연타 시뮬레이션)</span>
-              <div class="tv-frame" id="burstTv">
-                <img src="assets/s1.png" alt="연타 슬라이드 1" class="show" />
-                <img src="assets/s2.png" alt="연타 슬라이드 2" />
-                <img src="assets/s3.png" alt="연타 슬라이드 3" />
-                <img src="assets/s4.png" alt="연타 슬라이드 4" />
+              <div class="dual-stage" style="padding:0; background:transparent;">
+                <div class="screen-box">
+                  <span class="screen-label">💻 내 컴퓨터 (연타 선택)</span>
+                  <div class="thumb-grid" id="burstThumbs">
+                    <div class="thumb active" data-bidx="0"><img src="assets/s1.png" alt="슬라이드 1" /><span class="tnum">1</span></div>
+                    <div class="thumb" data-bidx="1"><img src="assets/s2.png" alt="슬라이드 2" /><span class="tnum">2</span></div>
+                    <div class="thumb" data-bidx="2"><img src="assets/s3.png" alt="슬라이드 3" /><span class="tnum">3</span></div>
+                    <div class="thumb" data-bidx="3"><img src="assets/s4.png" alt="슬라이드 4" /><span class="tnum">4</span></div>
+                  </div>
+                </div>
+                <div class="screen-box">
+                  <span class="screen-label tv">ON AIR · 예배당 TV 화면</span>
+                  <div class="tv-frame" id="burstTv">
+                    <img src="assets/s1.png" alt="연타 슬라이드 1" class="show" />
+                    <img src="assets/s2.png" alt="연타 슬라이드 2" />
+                    <img src="assets/s3.png" alt="연타 슬라이드 3" />
+                    <img src="assets/s4.png" alt="연타 슬라이드 4" />
+                  </div>
+                  <div class="tv-stand"></div>
+                </div>
               </div>
-              <div class="tv-stand"></div>
               <div class="key-row">
                 <span class="keycap" id="keyLeft">←</span>
                 <span class="keycap" id="keyRight">→</span>
-                <span class="burst-badge" id="burstBadge">연타 대기</span>
+                <span class="burst-badge" id="burstBadge">🛡 연타방지 ON · 대기</span>
               </div>
             </div>
           </div>
@@ -902,37 +915,49 @@
       });
       setInterval(() => selectGrid((gridIdx + 1) % thumbs.length), 1900);
 
-      // Demo 2: Rapid 3-4x arrow-key burst stepping with smooth TV crossfade
-      let burstIdx = 0;
+      // Demo 2: Real app Anti-Spam Debounce (220ms) behavior from Models.cs
+      // Rapid key presses move PC selection 1->2->3->4 while TV holds slide 1 completely still.
+      // Only 220ms after the last press does TV dissolve ONCE directly from 1 -> 4.
+      const burstThumbs = Array.from(document.querySelectorAll('#burstThumbs .thumb'));
+      let pcIdx = 0;
+      let tvIdx = 0;
       let dir = 1;
-      function showBurst(i) {
-        burstIdx = i;
+      function showPc(i) {
+        pcIdx = i;
+        burstThumbs.forEach((t, idx) => t.classList.toggle('active', idx === i));
+      }
+      function showTv(i) {
+        tvIdx = i;
         burstImgs.forEach((img, idx) => img.classList.toggle('show', idx === i));
       }
       function pressKey(cap, label) {
         if (cap) {
           cap.classList.add('pressed');
-          setTimeout(() => cap.classList.remove('pressed'), 100);
+          setTimeout(() => cap.classList.remove('pressed'), 85);
         }
         if (burstBadge) burstBadge.textContent = label;
       }
       function runBurst() {
         const cap = dir > 0 ? keyRight : keyLeft;
-        const steps = 3; // 1 -> 2 -> 3 -> 4 (3 fast presses across 4 real slides)
+        const steps = 3; // 1 -> 2 -> 3 -> 4 (3 fast presses within debounce window)
+        const startTv = tvIdx + 1;
         for (let s = 1; s <= steps; s++) {
           setTimeout(() => {
-            const next = Math.max(0, Math.min(burstImgs.length - 1, burstIdx + dir));
-            pressKey(cap, `${dir > 0 ? '→' : '←'} 빠른 연타 ${s}/${steps}회`);
-            showBurst(next);
-          }, s * 220);
+            const next = Math.max(0, Math.min(burstImgs.length - 1, pcIdx + dir));
+            showPc(next); // PC moves immediately
+            // TV intentionally HOLDS still on startTv!
+            pressKey(cap, `연타 ${s}/${steps} · TV는 ${startTv}번 유지`);
+          }, s * 150);
         }
+        // 220ms after the last keypress, dissolve TV ONCE directly to the final slide
         setTimeout(() => {
+          showTv(pcIdx);
+          if (burstBadge) burstBadge.textContent = `220ms 후 ${startTv}번→${pcIdx + 1}번 한 번에 디졸브!`;
           dir = -dir;
-          if (burstBadge) burstBadge.textContent = '부드럽게 전환 완료';
-        }, (steps + 1) * 220 + 250);
+        }, steps * 150 + 220);
       }
       runBurst();
-      setInterval(runBurst, 2800);
+      setInterval(runBurst, 3200);
 
       // Demo 3: PPT drag & drop -> auto-load real slides
       const dndFile = document.getElementById('dndFile');
