@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OnAir Worship (온에어 워십) — 예배 방송을 위한 PPT 완벽 호환 송출 스튜디오</title>
-  <meta name="description" content="OnAir Worship(온에어 워십)은 교회 예배 방송을 위한 PPT 완벽 호환 송출 프로그램입니다. 원본 폰트 유지, ON AIR 붉은색 송출 UI, 부드러운 페이드 전환, 자동 업데이트, 원클릭 설치/제거를 지원합니다." />
+  <meta name="description" content="OnAir Worship(온에어 워십)은 교회 예배 방송을 위한 PPT 완벽 호환 송출 프로그램입니다. 원본 폰트 유지, ON AIR 송출 UI, 부드러운 페이드 전환, 자동 업데이트, 원클릭 설치/제거를 지원합니다." />
   <meta name="keywords" content="OnAir Worship, 온에어 워십, 교회 방송, 예배 송출, PPT 송출, 예배 PPT, 교회 프로젝터, ON AIR" />
   <meta name="robots" content="index, follow" />
   <meta name="google-site-verification" content="w8QvOOYLB9WqaOBUUJWNa_FGoUSE4ihjZ9hqzZv2m10" />
@@ -34,29 +34,37 @@
   </script>
   <style>
     :root {
-      --bg: #0f1116;
-      --surface: #171a22;
-      --surface-2: #1f2430;
-      --border: #2c3342;
-      --text: #eef1f7;
-      --muted: #9aa4b8;
-      --accent: #ef4444;
-      --accent-dark: #dc2626;
-      --accent-soft: rgba(239, 68, 68, 0.14);
-      --blue: #3b82f6;
+      --bg: #faf8f5;
+      --surface: #ffffff;
+      --surface-ivory: #f5f2ec;
+      --border: #e6e1d8;
+      --border-strong: #d5cec2;
+      --text: #1f2937;
+      --text-strong: #111827;
+      --muted: #5b6472;
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-light: #3b82f6;
+      --blue-soft: #eff6ff;
+      --blue-border: #bfdbfe;
       --radius: 14px;
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 8px 24px rgba(37, 99, 235, 0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
-      background: radial-gradient(circle at 20% 0%, rgba(220, 38, 38, 0.12), transparent 40%), var(--bg);
+      font-family: "Pretendard", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+      background: var(--bg);
       color: var(--text);
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
     header {
       border-bottom: 1px solid var(--border);
-      background: rgba(15, 17, 22, 0.85);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(8px);
       position: sticky;
       top: 0;
@@ -66,7 +74,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 64px;
+      height: 66px;
     }
     .brand {
       display: flex;
@@ -75,25 +83,42 @@
       font-weight: 800;
       font-size: 1.05rem;
       letter-spacing: -0.02em;
+      color: var(--text-strong);
+      text-decoration: none;
     }
-    .on-air-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 12px var(--accent);
-      display: inline-block;
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
     }
-    .nav a {
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      margin-left: 20px;
-      font-size: 0.92rem;
+      font-size: 0.93rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
     }
-    .nav a:hover { color: var(--text); }
+    .nav-links a:hover { color: var(--blue); }
+
+    /* Hero */
     .hero {
-      padding: 84px 0 64px;
+      padding: 80px 0 64px;
       text-align: center;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+    }
+    .hero-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 22px;
+      display: block;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(29, 78, 216, 0.18);
     }
     .badge {
       display: inline-flex;
@@ -101,58 +126,108 @@
       gap: 8px;
       padding: 6px 14px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      border: 1px solid rgba(239, 68, 68, 0.45);
-      color: #fca5a5;
-      font-size: 0.85rem;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-hover);
+      font-size: 0.84rem;
       font-weight: 700;
       margin-bottom: 20px;
     }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: inline-block;
+    }
     h1 {
-      font-size: clamp(2rem, 4.5vw, 3.2rem);
-      line-height: 1.2;
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      line-height: 1.24;
       letter-spacing: -0.03em;
+      color: var(--text-strong);
       margin-bottom: 18px;
+      font-weight: 800;
     }
     .hero p {
       color: var(--muted);
-      font-size: 1.08rem;
-      max-width: 680px;
+      font-size: 1.06rem;
+      max-width: 640px;
       margin: 0 auto 32px;
+    }
+    .hero p strong {
+      color: var(--text-strong);
+      font-weight: 700;
     }
     .cta-row {
       display: flex;
-      gap: 14px;
+      gap: 12px;
       justify-content: center;
       flex-wrap: wrap;
+      margin-bottom: 14px;
     }
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
-      padding: 13px 24px;
+      padding: 13px 26px;
       border-radius: 10px;
       font-weight: 700;
+      font-size: 0.96rem;
       text-decoration: none;
-      transition: transform 0.15s ease, background 0.15s ease;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
     }
     .btn:hover { transform: translateY(-1px); }
     .btn-primary {
-      background: var(--accent-dark);
-      color: #fff;
-      border: 1px solid var(--accent);
-      box-shadow: 0 8px 24px rgba(220, 38, 38, 0.3);
+      background: var(--blue);
+      color: #ffffff;
+      border: 1px solid var(--blue);
+      box-shadow: var(--shadow-md);
+    }
+    .btn-primary:hover {
+      background: var(--blue-hover);
+      border-color: var(--blue-hover);
     }
     .btn-secondary {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-strong);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-sm);
     }
-    section { padding: 48px 0; }
+    .btn-secondary:hover {
+      background: var(--surface-ivory);
+      border-color: var(--blue-border);
+      color: var(--blue-hover);
+    }
+    .meta-line {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 56px 0; }
+    .section-alt {
+      background: var(--surface-ivory);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section-header {
+      margin-bottom: 28px;
+    }
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
     h2 {
-      font-size: 1.6rem;
-      margin-bottom: 22px;
+      font-size: 1.65rem;
+      color: var(--text-strong);
       letter-spacing: -0.02em;
+      font-weight: 800;
     }
     .grid {
       display: grid;
@@ -164,151 +239,211 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
+      box-shadow: var(--shadow-sm);
     }
     .card.highlight {
-      border-color: rgba(239, 68, 68, 0.55);
-      background: linear-gradient(180deg, rgba(239, 68, 68, 0.08), var(--surface));
+      border-color: var(--blue-border);
+      background: linear-gradient(180deg, var(--blue-soft) 0%, var(--surface) 100%);
     }
     .card h3 {
-      font-size: 1.12rem;
-      margin-bottom: 10px;
+      font-size: 1.08rem;
+      color: var(--text-strong);
+      margin-bottom: 8px;
       display: flex;
       align-items: center;
       gap: 8px;
+      font-weight: 700;
     }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
     .steps {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
     }
     .step-num {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
-      color: #fca5a5;
-      background: var(--accent-soft);
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: var(--blue-hover);
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
       padding: 3px 9px;
       border-radius: 6px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     code {
-      background: #0b0d11;
+      background: var(--surface-ivory);
       border: 1px solid var(--border);
       padding: 2px 6px;
       border-radius: 6px;
-      font-size: 0.88em;
-      color: #e2e8f0;
+      font-size: 0.87em;
+      color: var(--text-strong);
+      font-family: "Consolas", "SFMono-Regular", monospace;
     }
+    .ext-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .ext-list code {
+      background: var(--blue-soft);
+      border-color: var(--blue-border);
+      color: var(--blue-hover);
+      font-weight: 600;
+    }
+
+    /* Footer */
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0 42px;
-      margin-top: 40px;
+      background: var(--surface);
+      padding: 28px 0 40px;
       color: var(--muted);
       font-size: 0.88rem;
       text-align: center;
+    }
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 0.85rem; }
+      .hero { padding: 56px 0 48px; }
     }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <div class="brand">
-        <img src="icon.svg" alt="OnAir Worship 아이콘" width="28" height="28" style="border-radius:7px;" />
+      <a class="brand" href="#">
+        <img src="icon.svg" alt="OnAir Worship 아이콘" />
         OnAir Worship
-      </div>
-      <nav>
+      </a>
+      <nav class="nav-links">
         <a href="#features">주요 기능</a>
         <a href="#ppt">PPT 호환</a>
-        <a href="#guide">설치 · 업데이트 · 제거</a>
-        <a href="https://github.com/delight0517-art/openlp-church-kit">GitHub</a>
+        <a href="#guide">설치 · 업데이트</a>
+        <a href="https://github.com/delight0517-art/openlp-church-kit" target="_blank" rel="noopener">GitHub</a>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main>
     <section class="hero">
-      <div class="badge"><span class="on-air-dot"></span> v1.2.0 · ON AIR 방송실 테마 &amp; PPT 완벽 호환</div>
-      <h1>예배 송출을 더 빠르고 안전하게,<br />OnAir Worship</h1>
-      <p>
-        원본 PPT 폰트와 레이아웃을 그대로 유지하는 <strong>OpenLP-PPT 전용 뷰어</strong>,
-        방송 녹음실 스타일의 <strong>ON AIR 붉은색 송출 표시</strong>,
-        부드러운 페이드 전환, 그리고 <strong>설치 · 자동 업데이트 · 제거</strong>까지 한 번에 제공합니다.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://raw.githubusercontent.com/delight0517-art/openlp-church-kit/main/dist/OpenLP-Church-Kit-Setup.exe">
-          설치 파일 다운로드 (.exe)
-        </a>
-        <a id="downloadCountBtn" class="btn btn-secondary" href="https://github.com/delight0517-art/openlp-church-kit/releases" target="_blank" rel="noopener">
-          <span class="on-air-dot"></span>
-          <span id="downloadCountText">누적 다운로드 확인 중...</span>
-        </a>
-        <a class="btn btn-secondary" href="https://github.com/delight0517-art/openlp-church-kit">
-          소스 코드 보기
-        </a>
+      <div class="container">
+        <img class="hero-icon" src="icon.svg" alt="OnAir Worship 로고" />
+        <div class="badge"><span class="status-dot"></span> v1.2.0 정식 배포 · Windows 전용</div>
+        <h1>예배 송출을 더 편안하고 안전하게,<br />OnAir Worship</h1>
+        <p>
+          원본 PPT 폰트와 레이아웃을 그대로 유지하는 <strong>OpenLP-PPT 전용 뷰어</strong>,
+          직관적인 <strong>ON AIR 송출 상태 표시</strong>, 부드러운 페이드 전환,
+          그리고 <strong>설치 · 자동 업데이트 · 제거</strong>까지 한 번에 제공합니다.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://raw.githubusercontent.com/delight0517-art/openlp-church-kit/main/dist/OpenLP-Church-Kit-Setup.exe">
+            Windows 버전 다운로드
+          </a>
+          <a id="downloadCountBtn" class="btn btn-secondary" href="https://github.com/delight0517-art/openlp-church-kit/releases/tag/v1.2.0" target="_blank" rel="noopener">
+            <span class="status-dot"></span>
+            <span id="downloadCountText">v1.2.0 다운로드 집계 중...</span>
+          </a>
+        </div>
+        <div class="meta-line">
+          무료 배포 (MIT License) · 설치 파일: <code>OpenLP-Church-Kit-Setup.exe</code>
+        </div>
       </div>
     </section>
 
     <section id="features">
-      <h2>핵심 기능</h2>
-      <div class="grid">
-        <div class="card highlight">
-          <h3><span class="on-air-dot"></span> ON AIR 송출 UI</h3>
-          <p>현재 송출 중인 슬라이드와 Live 패널을 선명한 붉은색(<code>#EF4444</code> / <code>#DC2626</code>) 배지 및 테두리로 강조해 예배 중 실수를 줄입니다.</p>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Features</span>
+          <h2>핵심 기능</h2>
         </div>
-        <div class="card">
-          <h3>PPT 완벽 호환 (OpenLP-PPT)</h3>
-          <p><code>.ppt</code>, <code>.pptx</code>, <code>.pptm</code>, <code>.pps</code>, <code>.ppsx</code> 파일을 원본 폰트 그대로 1280×720 이미지로 캐시하여 깨짐 없이 송출합니다.</p>
-        </div>
-        <div class="card">
-          <h3>부드러운 페이드 전환</h3>
-          <p><code>페이드_시간_설정.bat</code>로 슬라이드 전환 페이드 시간을 손쉽게 조정할 수 있어 예배 분위기에 맞는 자연스러운 화면 전환을 지원합니다.</p>
-        </div>
-        <div class="card">
-          <h3>자동 업데이트 (Auto Update)</h3>
-          <p><code>업데이트_확인.bat</code> 또는 <code>update.ps1</code> 실행 시 GitHub에서 최신 버전을 확인하고 자동으로 설치 마법사를 받아 업데이트합니다.</p>
-        </div>
-        <div class="card">
-          <h3>원클릭 설치 / 제거</h3>
-          <p><code>OpenLP-Church-Kit-Setup.exe</code>, <code>설치하기.bat</code>, <code>제거하기.bat</code>를 제공하여 누구나 쉽게 설치하고 깔끔하게 제거할 수 있습니다.</p>
-        </div>
-        <div class="card">
-          <h3>모던 다크 테마 (Qt QSS)</h3>
-          <p>OpenLP 기본 Qt 앱용 <code>modern_ui.qss</code>와 런처(<code>openlp_launcher.ps1</code>)가 포함되어 어두운 방송실 환경에서도 눈이 편안합니다.</p>
+        <div class="grid">
+          <div class="card highlight">
+            <h3><span class="status-dot"></span> 직관적인 ON AIR 송출 UI</h3>
+            <p>현재 송출 중인 슬라이드와 Live 패널을 선명한 배지 및 테두리로 강조해 예배 중 화면 전환 실수를 줄입니다.</p>
+          </div>
+          <div class="card">
+            <h3>PPT 완벽 호환 (OpenLP-PPT)</h3>
+            <p><code>.ppt</code>, <code>.pptx</code>, <code>.pptm</code>, <code>.pps</code>, <code>.ppsx</code> 파일을 원본 폰트 그대로 1280×720 이미지로 캐시하여 깨짐 없이 송출합니다.</p>
+          </div>
+          <div class="card">
+            <h3>부드러운 페이드 전환</h3>
+            <p><code>페이드_시간_설정.bat</code>로 슬라이드 전환 페이드 시간을 손쉽게 조정할 수 있어 예배 분위기에 맞는 자연스러운 화면 전환을 지원합니다.</p>
+          </div>
+          <div class="card">
+            <h3>자동 업데이트 (Auto Update)</h3>
+            <p><code>업데이트_확인.bat</code> 또는 <code>update.ps1</code> 실행 시 최신 버전을 확인하고 자동으로 설치 마법사를 받아 업데이트합니다.</p>
+          </div>
+          <div class="card">
+            <h3>원클릭 설치 / 제거</h3>
+            <p><code>OpenLP-Church-Kit-Setup.exe</code>, <code>설치하기.bat</code>, <code>제거하기.bat</code>를 제공하여 누구나 쉽게 설치하고 깔끔하게 제거할 수 있습니다.</p>
+          </div>
+          <div class="card">
+            <h3>안정적인 Qt QSS 테마</h3>
+            <p>OpenLP 기본 Qt 앱용 <code>modern_ui.qss</code>와 런처(<code>openlp_launcher.ps1</code>)가 포함되어 방송실 환경에서 눈이 편안합니다.</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="ppt">
-      <h2>PPT 호환 지원 안내</h2>
-      <div class="card">
-        <p style="margin-bottom: 12px;">
-          OpenLP Church Kit은 PowerPoint COM 충돌(<code>0x80010108</code>)을 방지하면서도 원본 폰트와 디자인을 100% 유지하도록 설계되었습니다.
-        </p>
-        <p>
-          지원 확장자: <code>.ppt</code> <code>.pptx</code> <code>.pptm</code> <code>.pps</code> <code>.ppsx</code> <code>.pdf</code> <code>.odp</code> <code>.mp4</code> <code>.mov</code> <code>.png</code> <code>.jpg</code>
-        </p>
+    <section id="ppt" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Compatibility</span>
+          <h2>PPT 호환 지원 안내</h2>
+        </div>
+        <div class="card">
+          <p>
+            OnAir Worship(OpenLP Church Kit)은 PowerPoint COM 충돌(<code>0x80010108</code>)을 방지하면서도 원본 폰트와 디자인을 100% 유지하도록 설계되었습니다.
+          </p>
+          <div class="ext-list">
+            <code>.ppt</code>
+            <code>.pptx</code>
+            <code>.pptm</code>
+            <code>.pps</code>
+            <code>.ppsx</code>
+            <code>.pdf</code>
+            <code>.odp</code>
+            <code>.mp4</code>
+            <code>.mov</code>
+            <code>.png</code>
+            <code>.jpg</code>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="guide">
-      <h2>설치 · 자동 업데이트 · 제거 방법</h2>
-      <div class="steps">
-        <div class="card">
-          <span class="step-num">STEP 1 · 설치</span>
-          <h3>설치 마법사 실행</h3>
-          <p><code>OpenLP-Church-Kit-Setup.exe</code> 또는 <code>설치하기.bat</code>를 실행하면 필요한 파일과 바로가기가 자동 구성됩니다.</p>
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Getting Started</span>
+          <h2>설치 · 자동 업데이트 · 제거 방법</h2>
         </div>
-        <div class="card">
-          <span class="step-num">STEP 2 · 업데이트</span>
-          <h3>Auto Update</h3>
-          <p><code>업데이트_확인.bat</code>를 실행하면 최신 <code>VERSION</code>을 비교해 새 설치 파일을 자동으로 다운로드합니다.</p>
-        </div>
-        <div class="card">
-          <span class="step-num">STEP 3 · 제거</span>
-          <h3>깔끔한 제거</h3>
-          <p><code>제거하기.bat</code>(<code>uninstall.ps1</code>)를 실행하면 설치된 런처와 부가 구성을 안전하게 제거합니다.</p>
+        <div class="steps">
+          <div class="card">
+            <span class="step-num">STEP 1 · 설치</span>
+            <h3>설치 마법사 실행</h3>
+            <p><code>OpenLP-Church-Kit-Setup.exe</code> 또는 <code>설치하기.bat</code>를 실행하면 필요한 파일과 바로가기가 자동 구성됩니다.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">STEP 2 · 업데이트</span>
+            <h3>Auto Update</h3>
+            <p><code>업데이트_확인.bat</code>를 실행하면 최신 <code>VERSION</code>을 비교해 새 설치 파일을 자동으로 다운로드합니다.</p>
+          </div>
+          <div class="card">
+            <span class="step-num">STEP 3 · 제거</span>
+            <h3>깔끔한 제거</h3>
+            <p><code>제거하기.bat</code>(<code>uninstall.ps1</code>)를 실행하면 설치된 런처와 부가 구성을 안전하게 제거합니다.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -316,9 +451,11 @@
 
   <footer>
     <div class="container">
-      OpenLP Church Kit v1.2.0 · MIT License · GitHub: delight0517-art/openlp-church-kit
+      OnAir Worship (OpenLP Church Kit) v1.2.0 · MIT License ·
+      <a href="https://github.com/delight0517-art/openlp-church-kit" target="_blank" rel="noopener">delight0517-art/openlp-church-kit</a>
     </div>
   </footer>
+
   <script>
     (async function () {
       const el = document.getElementById('downloadCountText');
@@ -331,9 +468,9 @@
           (sum, r) => sum + (r.assets || []).reduce((aSum, a) => aSum + (a.download_count || 0), 0),
           0
         );
-        el.textContent = '누적 다운로드 ' + total.toLocaleString('ko-KR') + '회';
+        el.textContent = 'v1.2.0 누적 다운로드 ' + total.toLocaleString('ko-KR') + '회';
       } catch (e) {
-        el.textContent = 'GitHub Releases 다운로드 보기';
+        el.textContent = 'v1.2.0 릴리스 페이지 보기';
       }
     })();
   </script>
